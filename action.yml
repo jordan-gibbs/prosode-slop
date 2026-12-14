@@ -1,0 +1,45 @@
+name: "Prosode AI Slop & RLHF Stiffness Checker"
+description: "Lint markdown, docs, and blog PRs for AI slop, RLHF sentence-length stiffness, burstiness, and 211 calibrated patterns."
+author: "Thalient Labs Inc."
+branding:
+  icon: "check-circle"
+  color: "green"
+
+inputs:
+  paths:
+    description: "File paths, directories, or glob patterns to audit (space- or newline-separated; directories scan .md files)."
+    required: false
+    default: "."
+  max-score:
+    description: "Maximum allowed slop risk score (0-100)."
+    required: false
+    default: "35"
+  fail-on-exceed:
+    description: "Fail the workflow step if any audited file exceeds max-score (true or false)."
+    required: false
+    default: "true"
+  version:
+    description: "Version of prosode-slop to execute via npx."
+    required: false
+    default: "0.1.1"
+
+outputs:
+  max_observed_score:
+    description: "Highest slop risk score observed across all audited files (0-100)."
+    value: ${{ steps.audit.outputs.max_observed_score }}
+  passed:
+    description: "Whether every audited file scored at or below max-score (true or false)."
+    value: ${{ steps.audit.outputs.passed }}
+
+runs:
+  using: "composite"
+  steps:
+    - name: Run prosode-slop audit
+      id: audit
+      shell: bash
+      env:
+        INPUT_PATHS: ${{ inputs.paths }}
+        INPUT_MAX_SCORE: ${{ inputs.max-score }}
+        INPUT_FAIL_ON_EXCEED: ${{ inputs.fail-on-exceed }}
+        INPUT_VERSION: ${{ inputs.version }}
+      run: node "${{ github.action_path }}/scripts/run-action.mjs"

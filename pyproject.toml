@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=64.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "prosode-slop"
+version = "0.1.0"
+description = "Zero-dependency CLI and Python library that measures AI slop, RLHF sentence-length stiffness, contrast triplets, burstiness, and 211 calibrated lexicon patterns."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.9"
+authors = [
+  { name = "Thalient Labs Inc.", email = "hello@prosode.dev" }
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://prosode.dev/tools/slop-checker"
+Benchmarks = "https://prosode.dev/benchmarks"
+Repository = "https://github.com/jordan-gibbs/prosode-slop"
+Issues = "https://github.com/jordan-gibbs/prosode-slop/issues"
+
+[project.scripts]
+prosode-slop = "prosode_slop.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["packages/python/src"]

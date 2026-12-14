@@ -1,0 +1,6 @@
+- id: prosode-slop
+  name: Prosode AI Slop & RLHF Stiffness Checker
+  description: Lint markdown and prose files for AI slop, RLHF sentence-length compression, contrast triplets, burstiness, and 211 calibrated patterns.
+  entry: prosode-slop --ci --max-score 35
+  language: python
+  types: [markdown, text]

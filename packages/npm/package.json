@@ -1,0 +1,46 @@
+{
+  "name": "prosode-slop",
+  "version": "0.1.1",
+  "description": "Zero-dependency CLI and library that measures AI slop, RLHF sentence-length stiffness, contrast triplets, burstiness, and 211 calibrated lexicon patterns.",
+  "type": "module",
+  "main": "./src/analyzer.js",
+  "exports": {
+    ".": "./src/analyzer.js"
+  },
+  "bin": {
+    "prosode-slop": "bin/prosode-slop.js"
+  },
+  "files": [
+    "bin/",
+    "src/",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "keywords": [
+    "ai-slop",
+    "rlhf",
+    "writing-style",
+    "burstiness",
+    "prose",
+    "linter",
+    "mcp",
+    "prosode"
+  ],
+  "author": "Thalient Labs Inc. <hello@prosode.dev>",
+  "license": "MIT",
+  "homepage": "https://prosode.dev/tools/slop-checker",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jordan-gibbs/prosode-slop.git",
+    "directory": "packages/npm"
+  },
+  "bugs": {
+    "url": "https://github.com/jordan-gibbs/prosode-slop/issues"
+  }
+}
